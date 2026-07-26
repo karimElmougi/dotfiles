@@ -140,7 +140,7 @@ require("lazy").setup({
 		{
 			"shortcuts/no-neck-pain.nvim",
 			priority = 40,
-			tag = "v2.1.3",
+			tag = "stable",
 			opts = {
 				autocmds = { enableOnVimEnter = true },
 				width = 120,
@@ -157,7 +157,7 @@ require("lazy").setup({
 		},
 		{ -- Add indentation guides even on blank lines
 			"lukas-reineke/indent-blankline.nvim",
-			tag = "v3.8.6",
+			tag = "v3.9.1",
 			main = "ibl",
 			dependencies = { "treesitter" },
 			config = function()
@@ -195,13 +195,18 @@ require("lazy").setup({
 			dependencies = { "nvim-lua/plenary.nvim" },
 			opts = { signs = false },
 		},
-		{ "HiPhish/rainbow-delimiters.nvim", priority = 40, tag = "v0.7.0", dependencies = { "treesitter" } },
+		{ "HiPhish/rainbow-delimiters.nvim", priority = 40, tag = "v0.12.0", dependencies = { "treesitter" } },
 
 		{
 			"Shatur/neovim-ayu",
 			priority = 100,
 			config = function()
 				vim.o.background = "dark"
+				require("ayu").setup({
+					overrides = {
+						Normal = { bg = "#000000" },
+					},
+				})
 				vim.cmd("colorscheme ayu")
 			end,
 		},
@@ -586,6 +591,35 @@ require("lazy").setup({
 					end
 					vim.diagnostic.config({ signs = { text = diagnostic_signs } })
 				end
+
+				-- Diagnostic Config
+				-- See :help vim.diagnostic.Opts
+				vim.diagnostic.config({
+					severity_sort = true,
+					float = { border = "rounded", source = "if_many" },
+					underline = { severity = vim.diagnostic.severity.ERROR },
+					signs = vim.g.have_nerd_font and {
+						text = {
+							[vim.diagnostic.severity.ERROR] = "󰅚 ",
+							[vim.diagnostic.severity.WARN] = "󰀪 ",
+							[vim.diagnostic.severity.INFO] = "󰋽 ",
+							[vim.diagnostic.severity.HINT] = "󰌶 ",
+						},
+					} or {},
+					virtual_text = {
+						source = "if_many",
+						spacing = 2,
+						format = function(diagnostic)
+							local diagnostic_message = {
+								[vim.diagnostic.severity.ERROR] = diagnostic.message,
+								[vim.diagnostic.severity.WARN] = diagnostic.message,
+								[vim.diagnostic.severity.INFO] = diagnostic.message,
+								[vim.diagnostic.severity.HINT] = diagnostic.message,
+							}
+							return diagnostic_message[diagnostic.severity]
+						end,
+					},
+				})
 
 				-- LSP servers and clients are able to communicate to each other what features they support.
 				--  By default, Neovim doesn't support everything that is in the LSP specification.
