@@ -23,4 +23,11 @@ for f in $DOTFILES/config/*; do ln -sf "$f" $HOME/.config; done
 
 ln -sf $DOTFILES/gitconfig $HOME/.gitconfig
 
+if command -v fish >/dev/null 2>&1; then
+  echo "Installing fish plugins..."
+  # </dev/null: fisher reads extra plugin names from stdin when it isn't a terminal
+  fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update' </dev/null
+  fish $DOTFILES/config/fish/tide_config.fish </dev/null
+fi
+
 $DOTFILES/install/fonts.sh
