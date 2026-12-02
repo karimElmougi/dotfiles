@@ -2,8 +2,6 @@
 
 DOTFILES=$(git rev-parse --show-toplevel)
 
-git submodule update --init --recursive
-
 if [[ `uname` == "Darwin" ]]; then
   $DOTFILES/install/brew.sh
   $DOTFILES/install/pkgin.sh
